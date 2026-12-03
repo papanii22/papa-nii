@@ -181,7 +181,7 @@ a.card:hover { border-color: var(--white); color: var(--white); }
 .card strong { font-size: 17px; overflow-wrap: anywhere; }
 
 /* ---------- About ---------- */
-/* Phones and tablets: photo on top. 904px and wider: text left, photo right. */
+/* Phones (760px and narrower): photo on top. Wider: text left, photo right. */
 .about { display: flex; flex-direction: column; gap: 40px; }
 .about-text p { font-size: 17px; color: var(--soft); line-height: 1.8; margin: 0 0 22px; }
 .contacts { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); margin-top: 36px; }
@@ -206,18 +206,27 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
 
 /* ---------- Pop-out portrait (you stepping out of the frame) ---------- */
 .popout { position: relative; flex: 0 1 440px; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1000 / 1387; }
-.pop-bg { position: absolute; left: 13%; right: 13%; top: 23%; bottom: 0; background: #D4D4D4; border-radius: 28px; overflow: hidden; }
+.pop-bg { position: absolute; left: 13%; right: 13%; top: 23%; bottom: 0; background: #D4D4D4; border-radius: 28px; overflow: hidden; z-index: 0; } /* behind the photo, with the tag */
 .pop-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 10%, rgba(255,255,255,.35), transparent 60%); }
-.pop-tag { position: absolute; left: 14px; top: 14px; font-weight: 800; font-size: 13px; color: #fff; background: #000; padding: 2px 9px; border-radius: 999px; letter-spacing: -0.02em; z-index: 3; }
-/* The clip keeps the shoulders inside the card's sides and rounded bottom corners; the head still pops out of the top. */
-.popout img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); clip-path: inset(0 13% 0 13% round 0 0 28px 28px); }
+.pop-tag { position: absolute; left: 16px; top: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 800; font-size: 14px; color: #000; letter-spacing: -0.02em; z-index: 1; }
+/* Head pops out of the top of the frame, shoulders out of the sides. */
+.popout img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); }
 
 .hero .wrap { padding-top: calc(7vh + 72px); }
 .about .popout { order: -1; flex: none; max-width: 400px; margin: 0 auto; }
 @media (max-width: 760px) { .popout, .about .popout { max-width: 320px; } }
-/* Wide screens: text centred against the photo */
-@media (min-width: 904px) {
+/* Wider than 760px: text on the left, centred against the photo; photo on the right, starting a little higher */
+@media (min-width: 761px) {
   .about { flex-direction: row; align-items: center; gap: 56px; }
   .about-text { flex: 1 1 400px; padding-top: 56px; }
   .about .popout { order: 0; flex: 0 1 400px; align-self: flex-start; margin: -24px 0 0 auto; }
+}
+/* Hover (mouse/trackpad only): step further out of the frame. Scaling from the bottom keeps the suit on the frame's base. */
+@media (hover: hover) {
+  .about .popout img { transform-origin: bottom center; transition: transform 650ms cubic-bezier(.2, .8, .2, 1), filter 650ms cubic-bezier(.2, .8, .2, 1); }
+  .about .popout:hover img { transform: scale(1.08); filter: drop-shadow(0 34px 40px rgba(0,0,0,.65)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about .popout img { transition: none; }
+  .about .popout:hover img { transform: none; }
 }
