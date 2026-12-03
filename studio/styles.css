@@ -175,6 +175,9 @@ input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
 .sent { grid-column: 1 / -1; border: 1px solid var(--white); padding: 24px; display: none; flex-direction: column; gap: 14px; }
 .sent.show { display: flex; animation: rise 500ms var(--ease) both; }
 .sent pre { margin: 0; white-space: pre-wrap; font: inherit; font-size: 14px; color: var(--soft); background: #0a0a0a; padding: 14px; border: 1px solid var(--line); }
+.sent .status { margin: 0; color: var(--soft); font-size: 15px; }
+.btn[disabled] { opacity: .6; cursor: progress; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .card { border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 6px; text-decoration: none; }
 a.card:hover { border-color: var(--white); color: var(--white); }
 .card .k { font-size: 12px; letter-spacing: .15em; color: var(--smoke); text-transform: uppercase; }
@@ -230,3 +233,16 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
   .about .popout img { transition: none; }
   .about .popout:hover img { transform: none; }
 }
+
+/* ---------- Floating WhatsApp button (every page) ---------- */
+.wa-float { position: fixed; right: 20px; bottom: 20px; z-index: 45; display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px 12px 16px; border-radius: 999px; background: var(--white); color: var(--black); font-size: 15px; font-weight: 700; text-decoration: none; box-shadow: 0 8px 28px rgba(0,0,0,.55); view-transition-name: wa-float; transition: background 200ms, transform 250ms var(--ease); }
+.wa-float svg { flex: none; width: 24px; height: 24px; fill: currentColor; }
+.wa-float:hover { background: var(--soft); color: var(--black); transform: translateY(-2px); }
+footer { padding-bottom: 72px; } /* room so the button never covers the footer links */
+@media (max-width: 600px) {
+  .wa-float { right: 16px; bottom: 16px; width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .wa-float span { display: none; }
+  .wa-float svg { width: 30px; height: 30px; }
+}
+@media (prefers-reduced-motion: reduce) { .wa-float { transition: none; } .wa-float:hover { transform: none; } }
+@media print { .wa-float { display: none; } }

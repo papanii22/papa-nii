@@ -143,13 +143,38 @@
     if (want) [...sel.options].forEach(o => { if (o.dataset.key === want) sel.value = o.value; });
   }
 
-  // ---- Booking form -> WhatsApp message
+  // ---- Booking form -> email (FormSubmit) + WhatsApp message
+  // The request is emailed first; the WhatsApp button is shown either way, so a failed email never loses a booking.
+  const EMAIL_ENDPOINT = 'https://formsubmit.co/ajax/papanii.dev@gmail.com';
+  const sendEmail = async payload => {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 15000);
+    try {
+      const r = await fetch(EMAIL_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(payload),
+        signal: ctrl.signal
+      });
+      const data = await r.json().catch(() => ({}));
+      return r.ok && String(data.success) === 'true';
+    } catch (_) {
+      return false;
+    } finally {
+      clearTimeout(timer);
+    }
+  };
+
   const form = document.getElementById('book-form');
   if (form) {
     const date = form.querySelector('#date');
     if (date) date.min = new Date().toISOString().slice(0, 10);
-    form.addEventListener('submit', e => {
+    const submitBtn = form.querySelector('button[type="submit"]');
+    const submitLabel = submitBtn.textContent;
+    let sending = false;
+    form.addEventListener('submit', async e => {
       e.preventDefault();
+      if (sending) return;
       const v = id => form.querySelector('#' + id).value.trim();
       const err = form.querySelector('.err');
       if (!v('name') || !v('phone') || !v('service')) {
@@ -158,21 +183,43 @@
         return;
       }
       err.classList.remove('show');
+      const when = v('date') ? new Date(v('date') + 'T12:00').toDateString() : '';
       const lines = [
         'Hi Papa Nii, I would like to book a shoot.',
         '',
         `Name: ${v('name')}`,
         `Phone: ${v('phone')}`,
         `Service: ${v('service')}`,
-        v('date') ? `Date: ${new Date(v('date') + 'T12:00').toDateString()}` : '',
+        when ? `Date: ${when}` : '',
         v('location') ? `Location: ${v('location')}` : '',
         v('details') ? `Details: ${v('details')}` : ''
       ].filter((l, i) => l || i === 1);
       const msg = lines.join('\n');
-      const url = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
+
+      sending = true;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Sending…';
+      const emailed = await sendEmail({
+        _subject: `Shoot booking: ${v('name')} (${v('service')})`,
+        _template: 'table',
+        _honey: v('hp'),
+        'Name': v('name'),
+        'Phone / WhatsApp': v('phone'),
+        'Service': v('service'),
+        'Date': when || '-',
+        'Location': v('location') || '-',
+        'Details': v('details') || '-'
+      });
+      sending = false;
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+
       const sent = form.querySelector('.sent');
+      sent.querySelector('.status').textContent = emailed
+        ? '✓ Your request has been emailed to me. For a faster reply, send it on WhatsApp too.'
+        : 'I couldn\'t email your request just now (it may be your connection). Please send it on WhatsApp instead: it\'s ready below.';
       sent.querySelector('pre').textContent = msg;
-      sent.querySelector('a').href = url;
+      sent.querySelector('a').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`;
       sent.classList.add('show');
       sent.querySelector('a').focus();
     });
