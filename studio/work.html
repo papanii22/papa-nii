@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work | Papa Nii Studio</title>
+<meta name="description" content="Photo and video portfolio of Papa Nii.">
+<meta property="og:title" content="Work | Papa Nii Studio">
+<meta property="og:description" content="Photo and video portfolio of Papa Nii.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3Cpath d='M8 20V8h12M44 8h12v12M56 44v12H44M20 56H8V44' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Papa Nii studio, home"><span><span class="b">&lt;</span>papa nii<span class="b">/&gt;</span></span><small>STUDIO</small></a>
+    <nav aria-label="Main">
+      <a href="work.html" aria-current="page">work</a>
+      <a href="services.html">services</a>
+      <a href="about.html">about</a>
+      <a href="book.html" class="cta">book a shoot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker rise" style="--i:0">// Portfolio</p>
+      <h1 class="rise" style="--i:1">The work</h1>
+      <p class="sub rise" style="--i:2">Photos open full screen. Videos play on YouTube.</p>
+      <div class="filters rise" style="--i:3" role="group" aria-label="Filter work">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="photo" aria-pressed="false">Photo</button>
+        <button type="button" data-filter="video" aria-pressed="false">Video</button>
+      </div>
+      <!-- HOW TO ADD WORK
+           Photos: save them as images/photo-01.jpg ... photo-06.jpg, about 1600px on the long side and under ~400 KB each
+           (squoosh.app does this for free). A tile only appears once its photo exists, so empty tiles never show.
+           Then change data-title, data-alt and the caption text to describe each photo.
+           Videos: save a thumbnail as images/video-01.jpg / video-02.jpg and change href to that video's own YouTube link. -->
+      <div class="gallery rise" style="--i:4">
+        <button type="button" class="shot wide" data-type="photo" data-full="images/photo-01.jpg" data-title="Portrait session"><span class="frame" data-src="images/photo-01.jpg" data-alt="Portrait session"><span class="corners"><i></i></span></span><span class="cap">Portrait session<span>Portrait</span></span></button>
+        <button type="button" class="shot" data-type="photo" data-full="images/photo-02.jpg" data-title="Lifestyle shoot"><span class="frame" data-src="images/photo-02.jpg" data-alt="Lifestyle shoot"><span class="corners"><i></i></span></span><span class="cap">Lifestyle shoot<span>Lifestyle</span></span></button>
+        <a class="shot" data-type="video" href="https://www.youtube.com/@iam_papanii"><span class="frame" data-src="images/video-01.jpg" data-alt="Event highlights film"><span class="corners"><i></i></span></span><span class="play" aria-hidden="true"></span><span class="cap">Event highlights<span>Event film</span></span></a>
+        <button type="button" class="shot" data-type="photo" data-full="images/photo-03.jpg" data-title="Street photography"><span class="frame" data-src="images/photo-03.jpg" data-alt="Street photography"><span class="corners"><i></i></span></span><span class="cap">Street photography<span>Street</span></span></button>
+        <button type="button" class="shot" data-type="photo" data-full="images/photo-04.jpg" data-title="Product shoot"><span class="frame" data-src="images/photo-04.jpg" data-alt="Product shoot"><span class="corners"><i></i></span></span><span class="cap">Product shoot<span>Product</span></span></button>
+        <a class="shot wide" data-type="video" href="https://www.youtube.com/@iam_papanii"><span class="frame" data-src="images/video-02.jpg" data-alt="Brand promo video"><span class="corners"><i></i></span></span><span class="play" aria-hidden="true"></span><span class="cap">Brand promo<span>Promo</span></span></a>
+        <button type="button" class="shot" data-type="photo" data-full="images/photo-05.jpg" data-title="Event coverage"><span class="frame" data-src="images/photo-05.jpg" data-alt="Event coverage"><span class="corners"><i></i></span></span><span class="cap">Event coverage<span>Event</span></span></button>
+        <button type="button" class="shot" data-type="photo" data-full="images/photo-06.jpg" data-title="Portrait series"><span class="frame" data-src="images/photo-06.jpg" data-alt="Portrait series"><span class="corners"><i></i></span></span><span class="cap">Portrait series<span>Portrait</span></span></button>
+      </div>
+      <p class="gallery-empty" hidden>New photos and films are being added. Until then, see my latest shots on <a href="https://instagram.com/iam_papanii">Instagram</a>.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="b">&lt;</span>papa nii<span class="b">/&gt;</span> studio © <span data-year>2026</span></span>
+    <span><a href="../index.html">Portfolio</a> · <a href="../dev/index.html">Web &amp; IT services</a></span>
+  </div>
+</footer>
+
+<!-- Photo viewer: kept outside <main> so it always sits above the header -->
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button type="button" class="lb-close" aria-label="Close">×</button>
+  <button type="button" class="lb-prev" aria-label="Previous photo">‹</button>
+  <button type="button" class="lb-next" aria-label="Next photo">›</button>
+  <p></p>
+</div>
+</body>
+</html>

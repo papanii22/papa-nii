@@ -1,0 +1,157 @@
+/* Papa Nii website styles */
+:root {
+  --black: #000;
+  --white: #fff;
+  --smoke: #A3A3A3;
+  --line: #262626;
+  --soft: #D4D4D4;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}
+
+/* ---------- Page transitions (Chrome, Edge, Safari 18.2+) ---------- */
+@view-transition { navigation: auto; }
+
+header { view-transition-name: site-header; }
+main   { view-transition-name: page; }
+footer { view-transition-name: site-footer; }
+
+::view-transition-old(page) { animation: pn-out 260ms ease-in both; }
+::view-transition-new(page) { animation: pn-in 520ms var(--ease) both; }
+::view-transition-old(root),
+::view-transition-new(root) { animation-duration: 260ms; }
+
+@keyframes pn-out { to   { opacity: 0; transform: translateY(-18px); filter: blur(4px); } }
+@keyframes pn-in  { from { opacity: 0; transform: translateY(28px);  filter: blur(4px); } }
+
+/* Fallback fade for browsers without view transitions (handled in main.js) */
+html.js-fade main { transition: opacity 240ms ease, transform 240ms ease; }
+html.js-fade.is-leaving main { opacity: 0; transform: translateY(-18px); }
+
+/* Staggered entrance for page content */
+.rise { opacity: 0; animation: rise 700ms var(--ease) forwards; animation-delay: calc(var(--i, 0) * 90ms + 80ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .rise { animation: none; opacity: 1; }
+  html.js-fade main { transition: none; }
+  .cursor { animation: none; }
+}
+
+/* ---------- Base ---------- */
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--black);
+  color: var(--white);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  line-height: 1.6;
+}
+main { flex: 1; }
+a { color: var(--white); }
+a:hover { color: var(--smoke); }
+a:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.b { font-weight: 300; }
+
+/* ---------- Header ---------- */
+header { position: sticky; top: 0; z-index: 10; background: rgba(0,0,0,.9); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+header .wrap { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: center; padding-top: 12px; padding-bottom: 12px; }
+.logo { font-weight: 800; text-decoration: none; font-size: 22px; letter-spacing: -0.02em; padding: 8px 0; }
+nav { display: flex; flex-wrap: wrap; gap: 0 24px; font-size: 15px; }
+nav a { position: relative; text-decoration: none; padding: 12px 0; display: inline-block; color: var(--smoke); }
+nav a:hover { color: var(--white); }
+nav a[aria-current="page"] { color: var(--white); }
+nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 6px; height: 1px; background: var(--white); transform: scaleX(0); transform-origin: left; transition: transform 300ms var(--ease); }
+nav a[aria-current="page"]::after { transform: scaleX(1); }
+
+/* ---------- Page header ---------- */
+.page { padding: 96px 0 120px; }
+.kicker { font-size: 14px; color: var(--smoke); letter-spacing: .15em; margin: 0 0 24px; }
+.cursor { display: inline-block; width: .6em; height: 1.1em; background: var(--white); vertical-align: -0.15em; margin-left: 4px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+h1 { margin: 0 0 32px; font-size: clamp(44px, 9vw, 112px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.02; }
+h1.title { font-size: clamp(40px, 7vw, 80px); margin-bottom: 24px; }
+.lead { max-width: 660px; font-size: 18px; color: var(--soft); margin: 0 0 56px; }
+
+/* ---------- Buttons ---------- */
+.btns { display: flex; flex-wrap: wrap; gap: 16px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 700; padding: 16px 28px; font-size: 16px; border: 1px solid var(--white); transition: background 200ms, color 200ms; }
+.btn.solid { background: var(--white); color: var(--black); }
+.btn.solid:hover { background: var(--soft); color: var(--black); }
+.btn:not(.solid):hover { background: var(--white); color: var(--black); }
+
+/* ---------- Cards ---------- */
+.grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+.card { border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 12px; text-decoration: none; transition: border-color 250ms, transform 250ms var(--ease); }
+a.card:hover { border-color: var(--white); color: var(--white); transform: translateY(-4px); }
+.card .icon { font-size: 28px; font-weight: 300; }
+.card h3, .card h2 { margin: 0; font-size: 20px; }
+.card p { margin: 0; font-size: 15px; color: var(--soft); }
+.more { font-size: 14px; font-weight: 700; margin-top: auto; padding-top: 8px; }
+
+/* ---------- Work ---------- */
+.work { display: grid; gap: 24px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+.project { border: 1px solid var(--line); display: flex; flex-direction: column; text-decoration: none; transition: border-color 250ms, transform 250ms var(--ease); }
+a.project:hover { border-color: var(--white); color: var(--white); transform: translateY(-4px); }
+.thumb { aspect-ratio: 16/10; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: clamp(24px, 3.5vw, 36px); font-weight: 800; background: #0A0A0A; overflow: hidden; }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.project .body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.tag { font-size: 12px; color: var(--smoke); letter-spacing: .12em; text-transform: uppercase; }
+.project h2 { margin: 0; font-size: 20px; }
+.project p { margin: 0; font-size: 15px; color: var(--soft); }
+
+/* ---------- About ---------- */
+/* Phones and tablets: photo on top. 904px and wider: text left, photo right. */
+.about { display: flex; flex-direction: column; gap: 40px; }
+.about-text { min-width: 0; }
+.about-text p { font-size: 17px; color: var(--soft); margin: 0 0 22px; line-height: 1.8; }
+.facts { list-style: none; padding: 0; margin: 32px 0 40px; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.facts li { border-top: 1px solid var(--line); padding-top: 12px; font-size: 15px; }
+.facts span { display: block; font-size: 12px; color: var(--smoke); letter-spacing: .12em; text-transform: uppercase; }
+
+/* ---------- Contact ---------- */
+.contacts { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); margin-bottom: 48px; }
+.contact { border: 1px solid var(--white); padding: 28px; text-decoration: none; display: flex; flex-direction: column; gap: 8px; min-width: 0; transition: background 200ms, color 200ms; }
+.contact:hover { background: var(--white); color: var(--black); }
+.contact:hover .tag { color: #404040; }
+.contact strong { font-size: 18px; overflow-wrap: anywhere; }
+.socials-title { font-size: 14px; color: var(--smoke); letter-spacing: .15em; margin: 0 0 8px; }
+.socials { display: flex; flex-wrap: wrap; gap: 0 28px; font-size: 16px; }
+.socials a { padding: 10px 0; }
+
+/* ---------- Footer ---------- */
+footer { border-top: 1px solid var(--line); }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; padding-top: 28px; padding-bottom: 28px; font-size: 13px; color: var(--smoke); }
+
+/* Phones: logo on one row, every menu link on one row below it (keeps the sticky header short) */
+@media (max-width: 600px) {
+  .page { padding: 64px 0 88px; }
+  header .wrap { gap: 0; padding-top: 6px; padding-bottom: 2px; }
+  .logo { padding: 6px 0; }
+  nav { width: 100%; justify-content: space-between; gap: 0 10px; font-size: 13px; }
+  nav a { padding: 11px 0; white-space: nowrap; }
+  nav .ext { display: none; }
+}
+
+/* ---------- Pop-out portrait (you stepping out of the frame) ---------- */
+.hero-split { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
+.hero-text { flex: 1 1 460px; min-width: 0; }
+.popout { position: relative; flex: 0 1 440px; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1000 / 1387; }
+.pop-bg { position: absolute; left: 13%; right: 13%; top: 23%; bottom: 0; background: #D4D4D4; border-radius: 28px; overflow: hidden; }
+.pop-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 10%, rgba(255,255,255,.35), transparent 60%); }
+.pop-tag { position: absolute; left: 14px; top: 14px; font-weight: 800; font-size: 13px; color: #fff; background: #000; padding: 2px 9px; border-radius: 999px; letter-spacing: -0.02em; z-index: 3; }
+/* The clip keeps the shoulders inside the card's sides and rounded bottom corners; the head still pops out of the top. */
+.popout img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom center; filter: drop-shadow(0 22px 30px rgba(0,0,0,.55)); clip-path: inset(0 13% 0 13% round 0 0 28px 28px); }
+
+.about .popout { order: -1; flex: none; max-width: 400px; margin: 0 auto; }
+@media (max-width: 760px) { .popout, .about .popout { max-width: 320px; } }
+/* Wide screens: text centred against the photo */
+@media (min-width: 904px) {
+  .about { flex-direction: row; align-items: center; gap: 56px; }
+  .about-text { flex: 1 1 400px; padding-top: 56px; }
+  .about .popout { order: 0; flex: 0 1 400px; align-self: flex-start; margin: -24px 0 0 auto; }
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book a Shoot | Papa Nii Studio</title>
+<meta name="description" content="Book a photo or video shoot with Papa Nii on WhatsApp.">
+<meta property="og:title" content="Book a Shoot | Papa Nii Studio">
+<meta property="og:description" content="Book a photo or video shoot with Papa Nii on WhatsApp.">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23000'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3Cpath d='M8 20V8h12M44 8h12v12M56 44v12H44M20 56H8V44' stroke='%23fff' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="main.js" defer></script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<header>
+  <div class="wrap">
+    <a href="index.html" class="logo" aria-label="Papa Nii studio, home"><span><span class="b">&lt;</span>papa nii<span class="b">/&gt;</span></span><small>STUDIO</small></a>
+    <nav aria-label="Main">
+      <a href="work.html">work</a>
+      <a href="services.html">services</a>
+      <a href="about.html">about</a>
+      <a href="book.html" class="cta" aria-current="page">book a shoot</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page">
+    <div class="wrap">
+      <p class="kicker rise" style="--i:0">// Booking</p>
+      <h1 class="rise" style="--i:1">Book a shoot</h1>
+      <p class="sub rise" style="--i:2">Fill this in and it opens WhatsApp with your request ready to send.</p>
+      <div class="book">
+        <form id="book-form" class="rise" style="--i:3" novalidate>
+          <div class="field"><label for="name">Your name *</label><input id="name" autocomplete="name" required></div>
+          <div class="field"><label for="phone">Phone / WhatsApp *</label><input id="phone" type="tel" autocomplete="tel" inputmode="tel" required></div>
+          <div class="field"><label for="service">Service *</label>
+            <select id="service" required>
+              <option value="">Choose one</option>
+              <option data-key="photo">Photo session</option>
+              <option data-key="event">Event coverage</option>
+              <option data-key="promo">Promo / brand video</option>
+              <option data-key="edit">Editing only</option>
+              <option data-key="other">Something else</option>
+            </select></div>
+          <div class="field"><label for="date">Date</label><input id="date" type="date"></div>
+          <div class="field full"><label for="location">Location</label><input id="location" placeholder="e.g. East Legon, Accra"></div>
+          <div class="field full"><label for="details">Tell me about it</label><textarea id="details" placeholder="What's the occasion? What should the photos or video feel like?"></textarea></div>
+          <div class="form-actions">
+            <button type="submit" class="btn solid">Prepare my request →</button>
+            <p class="err" role="alert"></p>
+          </div>
+          <div class="sent" aria-live="polite">
+            <strong>Your request is ready.</strong>
+            <pre></pre>
+            <a class="btn solid" href="#">Send on WhatsApp →</a>
+          </div>
+        </form>
+        <aside class="rise" style="--i:4">
+          <a class="card" href="https://wa.me/233240255272"><span class="k">WhatsApp</span><strong>+233 24 025 5272</strong></a>
+          <a class="card" href="tel:+233205514715"><span class="k">Call</span><strong>+233 20 551 4715</strong></a>
+          <a class="card" href="mailto:papanii.dev@gmail.com"><span class="k">Email</span><strong>papanii.dev@gmail.com</strong></a>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span><span class="b">&lt;</span>papa nii<span class="b">/&gt;</span> studio © <span data-year>2026</span></span>
+    <span><a href="../index.html">Portfolio</a> · <a href="../dev/index.html">Web &amp; IT services</a></span>
+  </div>
+</footer>
+</body>
+</html>
