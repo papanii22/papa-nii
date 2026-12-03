@@ -141,7 +141,7 @@ footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space
 .hero-split { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
 .hero-text { flex: 1 1 460px; min-width: 0; }
 .popout { position: relative; flex: 0 1 440px; width: 100%; max-width: 440px; margin: 0 auto; aspect-ratio: 1000 / 1387; }
-.pop-bg { position: absolute; left: 13%; right: 13%; top: 23%; bottom: 0; background: #D4D4D4; border-radius: 28px; overflow: hidden; z-index: 0; } /* behind the photo, with the tag */
+.pop-bg { position: absolute; left: 13%; right: 13%; top: 23%; bottom: 2px; background: #D4D4D4; border-radius: 28px; overflow: hidden; z-index: 0; } /* behind the photo, with the tag; 2px up so its bottom edge stays hidden behind the suit */
 .pop-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(120% 80% at 50% 10%, rgba(255,255,255,.35), transparent 60%); }
 .pop-tag { position: absolute; left: 16px; top: 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-weight: 800; font-size: 14px; color: #000; letter-spacing: -0.02em; z-index: 1; }
 /* Head pops out of the top of the frame, shoulders out of the sides. */
